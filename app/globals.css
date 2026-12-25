@@ -49,6 +49,7 @@ h3 {
 
 h1 {
   font: 400 2.5rem/1.1 var(--display);
+  overflow-wrap: anywhere;
 }
 
 h2 {
@@ -726,8 +727,18 @@ a:has([data-pending]) {
   vertical-align: middle;
 }
 
+.loans td:last-child {
+  max-width: none;
+}
+
+/* Без предела ссылка или слово без пробелов растягивает таблицу шире экрана */
 .table td {
+  max-width: 260px;
   overflow-wrap: break-word;
+}
+
+.table .sub {
+  overflow-wrap: anywhere;
 }
 
 /* В таблице ссылка в каждой ячейке, поэтому линия тише */
@@ -955,6 +966,10 @@ tr[data-overdue] td:first-child {
   .table tr,
   .table td {
     display: block;
+  }
+
+  .table td {
+    max-width: none;
   }
 
   .table thead {
