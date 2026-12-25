@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { LinkPending } from "./link-pending";
 
 const links = [
   ["/desk", "Выдача"],
@@ -20,6 +21,7 @@ export function DeskNav() {
           <li key={href}>
             <Link href={href} aria-current={current ? "page" : undefined}>
               {label}
+              <LinkPending />
             </Link>
           </li>
         );

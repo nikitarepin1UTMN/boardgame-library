@@ -45,6 +45,7 @@
   --base: var(--purple-dark);
 }
 
+a.box:has([data-pending]),
 a.box:hover,
 a.box:focus-visible {
   transform: translateX(10px);

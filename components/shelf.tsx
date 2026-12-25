@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import type { GameSummary } from "@/lib/types";
 import { formatDate, minutes, players } from "./format";
+import { LinkPending } from "./link-pending";
 import styles from "./shelf.module.css";
 
 function availability(game: GameSummary) {
@@ -45,6 +46,7 @@ export function Box({ game, heading = false }: { game: GameSummary; heading?: bo
   ) : (
     <Link href={`/games/${game.id}`} className={className} style={style}>
       {content}
+      <LinkPending />
     </Link>
   );
 }

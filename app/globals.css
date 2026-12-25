@@ -532,6 +532,14 @@ fieldset {
   text-decoration: underline;
 }
 
+a:has([data-pending]) {
+  cursor: progress;
+}
+
+.desk-nav a:has([data-pending]) {
+  background: var(--line);
+}
+
 .desk-nav a[aria-current] {
   background: var(--ink);
   color: #fff;
