@@ -14,7 +14,7 @@ export default async function DeskLayout({ children }: { children: React.ReactNo
       <nav className="desk-nav" aria-label="Разделы дежурного">
         <DeskNav />
         <form action={logoutAction}>
-          <button className="btn">Выйти</button>
+          <button className="btn-text">Выйти</button>
         </form>
       </nav>
       {children}

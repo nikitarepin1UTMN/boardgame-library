@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { issueAction } from "@/app/desk/actions";
 import { DEFAULT_TERM, LOAN_TERMS, MAX_OPEN_LOANS, type MemberSummary, type StaffCopy } from "@/lib/types";
 import { plural } from "./format";
@@ -28,6 +29,16 @@ export function IssueForm({
   const member = field("memberId");
   const copy = field("copyId");
   const term = value("days", DEFAULT_TERM);
+  // Проверка здесь, а не на странице: после выдачи последней коробки сообщение должно остаться
+  if (copies.length === 0)
+    return (
+      <div className="form">
+        {message}
+        <p>
+          Свободных коробок нет. Примите возврат или <Link href="/desk/games">добавьте экземпляр</Link>.
+        </p>
+      </div>
+    );
   return (
     <form {...formProps} className="form">
       <div className="field">
@@ -43,7 +54,7 @@ export function IssueForm({
         </select>
       </div>
       <div className="field">
-        <label htmlFor={copy.id}>Экземпляр с полки</label>
+        <label htmlFor={copy.id}>Коробка с полки</label>
         <select {...copy} required defaultValue={value("copyId", copyId ?? "")}>
           <option value="">Выберите игру</option>
           {copies.map((item) => (

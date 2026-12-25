@@ -23,6 +23,13 @@ export function formatDate(day: string) {
     .replace(" г.", "");
 }
 
+/** Коротко, для штампа: «8 янв» */
+export function formatStamp(day: string) {
+  return new Intl.DateTimeFormat("ru", { day: "numeric", month: "short", timeZone: "UTC" })
+    .format(new Date(`${day}T00:00:00Z`))
+    .replace(".", "");
+}
+
 export function formatMoment(iso: string) {
   return formatDate(clubDay.format(new Date(iso)));
 }

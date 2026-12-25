@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Flash } from "@/components/flash";
+import { plural } from "@/components/format";
 import { IssueForm } from "@/components/issue-form";
 import { OpenLoans } from "@/components/open-loans";
 import { one, toId, type SearchParams } from "@/components/params";
@@ -40,35 +41,22 @@ export default async function DeskPage({ searchParams }: { searchParams: SearchP
           <Link href={`/desk/games/${returned.gameId}`}>Открыть игру</Link>
         </Flash>
       )}
-      <dl className="stats">
-        <div data-overdue={stats.overdue > 0 || undefined}>
-          <dt>Просрочено</dt>
-          <dd>{stats.overdue}</dd>
-        </div>
-        <div>
-          <dt>Всего на руках</dt>
-          <dd>{stats.onLoan}</dd>
-        </div>
-        <div>
-          <dt>На полке</dt>
-          <dd>{stats.available}</dd>
-        </div>
-        <div>
-          <dt>На проверке</dt>
-          <dd>{stats.inService}</dd>
-        </div>
-      </dl>
+      <p className="summary">
+        {stats.onLoan === 0 ? "Все игры в клубе" : `На руках ${plural(stats.onLoan, "игра", "игры", "игр")}`}
+        {stats.overdue > 0 && (
+          <>
+            , <strong>{plural(stats.overdue, "просрочена", "просрочены", "просрочены")}</strong>
+          </>
+        )}
+        . На полке {plural(stats.available, "коробка", "коробки", "коробок")}
+        {stats.inService > 0 && `, ещё ${stats.inService} на проверке`}.
+      </p>
       <div className="desk-main">
         <section className="panel">
           <h1 className="h2">Выдать игру</h1>
           {members.length === 0 ? (
             <p>
               Сначала <Link href="/desk/members">добавьте участника</Link>: выдавать пока некому.
-            </p>
-          ) : copies.length === 0 ? (
-            <p>
-              На полке нет свободных экземпляров. Примите возврат или{" "}
-              <Link href="/desk/games">добавьте экземпляр</Link>.
             </p>
           ) : (
             <IssueForm
@@ -83,7 +71,7 @@ export default async function DeskPage({ searchParams }: { searchParams: SearchP
         <section>
           <h2>Игры на руках</h2>
           {loans.length === 0 ? (
-            <p>Все игры в клубе. Когда вы выдадите игру, она появится здесь.</p>
+            <p>Пусто: ничего не выдано. Выданная игра появится здесь.</p>
           ) : (
             <OpenLoans loans={loans} />
           )}

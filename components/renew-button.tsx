@@ -7,7 +7,8 @@ import { Submit, useForm } from "./form";
 
 function whyNot(loan: Loan) {
   if (loan.renewals > 0) return "Уже продлена";
-  if (loan.overdue) return "Не продлить: просрочена";
+  // Просрочка и так видна в строке
+  if (loan.overdue) return "";
   return "Участнику закрыта выдача";
 }
 
@@ -17,7 +18,7 @@ export function RenewButton({ loan }: { loan: Loan }) {
     <form {...formProps} className="inline-form">
       <input type="hidden" name="id" value={loan.id} />
       {loan.canRenew ? (
-        <Submit pending={pending} busy="Продлеваем…" className="btn">
+        <Submit pending={pending} busy="Продлеваем…" className="btn-text">
           Продлить на {plural(RENEWAL_DAYS, "день", "дня", "дней")}
           <span className="sr-only">
             : {loan.gameTitle}, {loan.inventoryNo}
