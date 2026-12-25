@@ -33,7 +33,7 @@ body {
   min-height: 100vh;
   background: var(--wall);
   color: var(--ink);
-  font: 400 1rem/1.5 var(--text);
+  font: 400 1.125rem/1.45 var(--text);
   padding-bottom: 72px;
 }
 
@@ -48,7 +48,7 @@ h3 {
 }
 
 h1 {
-  font: 400 2.25rem/1.15 var(--display);
+  font: 400 2.5rem/1.1 var(--display);
 }
 
 h2 {
@@ -67,12 +67,15 @@ td {
 }
 
 a {
-  color: var(--blue);
-  text-underline-offset: 3px;
+  color: inherit;
+  text-decoration: underline 2px var(--yellow-dark);
+  text-underline-offset: 4px;
 }
 
+/* Как маркером по бумаге */
 a:hover {
-  text-decoration-thickness: 2px;
+  background: var(--yellow);
+  text-decoration-color: var(--ink);
 }
 
 :focus-visible {
@@ -130,6 +133,7 @@ a:hover {
 .site-name {
   display: inline-flex;
   align-items: center;
+  gap: 10px;
   min-height: 40px;
   color: var(--ink);
   font: 400 1.0625rem/1.2 var(--display);
@@ -145,53 +149,79 @@ a:hover {
   white-space: nowrap;
 }
 
-/* Кнопки */
+/* Кнопки: картонные жетоны. Видна толщина, при нажатии жетон ложится на стол */
 
 .btn {
+  --face: var(--surface);
+  --edge: var(--field-line);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 40px;
-  padding: 7px 16px;
-  border: 2px solid var(--ink);
-  border-radius: 4px;
-  background: var(--surface);
+  padding: 6px 16px;
+  border: 1.5px solid var(--edge);
+  border-radius: 7px;
+  background: var(--face);
+  box-shadow: 0 4px 0 var(--edge);
   color: var(--ink);
-  font: 600 0.9375rem/1.3 var(--text);
+  font: 700 1.0625rem/1.25 var(--text);
   text-align: center;
   text-decoration: none;
   cursor: pointer;
+  transition:
+    transform 80ms,
+    box-shadow 80ms;
 }
 
 .btn:hover {
-  background: var(--wall);
+  --edge: var(--ink);
+  background: var(--face);
+}
+
+.btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 var(--edge);
 }
 
 .btn-main {
-  border-color: var(--blue);
-  background: var(--blue);
-  color: #fff;
-}
-
-.btn-main:hover {
-  border-color: var(--blue-dark);
-  background: var(--blue-dark);
+  --face: var(--yellow);
+  --edge: var(--yellow-dark);
 }
 
 .btn-danger {
-  border-color: var(--red);
-  background: var(--red);
+  --face: var(--red);
+  --edge: var(--red-dark);
   color: #fff;
 }
 
-.btn-danger:hover {
-  border-color: var(--red-dark);
-  background: var(--red-dark);
+.btn:disabled {
+  --face: var(--wall);
+  --edge: var(--line);
+  color: var(--muted);
+  transform: translateY(4px);
+  box-shadow: none;
+  cursor: default;
 }
 
-.btn:disabled {
-  border-color: var(--line);
-  background: var(--wall);
+/* Второстепенное действие рядом с кнопкой */
+.btn-text {
+  min-height: 40px;
+  padding: 6px 4px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 500 1.0625rem/1.25 var(--text);
+  text-decoration: underline 2px var(--yellow-dark);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.btn-text:hover {
+  background: var(--yellow);
+}
+
+.btn-text:disabled {
+  background: none;
   color: var(--muted);
   cursor: default;
 }
@@ -199,7 +229,7 @@ a:hover {
 .btn-big {
   min-height: 48px;
   padding-inline: 22px;
-  font-size: 1.0625rem;
+  font-size: 1.25rem;
 }
 
 .actions {
@@ -235,7 +265,7 @@ a:hover {
 
 .hint {
   color: var(--muted);
-  font-size: 0.9375rem;
+  font-size: 1rem;
 }
 
 input:not([type="checkbox"], [type="radio"]),
@@ -249,7 +279,7 @@ textarea {
   border-radius: 4px;
   background: var(--surface);
   color: var(--ink);
-  font: 400 1rem/1.5 var(--text);
+  font: 400 1.125rem/1.4 var(--text);
 }
 
 textarea {
@@ -327,8 +357,8 @@ fieldset {
 }
 
 .reveal[open] > summary {
-  background: var(--ink);
-  color: #fff;
+  transform: translateY(4px);
+  box-shadow: none;
 }
 
 .reveal-body {
@@ -337,7 +367,8 @@ fieldset {
   justify-items: start;
   margin-top: 10px;
   padding: 18px;
-  border: 2px solid var(--ink);
+  border: 1.5px solid var(--field-line);
+  border-radius: 7px;
   background: var(--surface);
 }
 
@@ -366,7 +397,7 @@ fieldset {
   }
 
   .site-name {
-    font-size: 0.9375rem;
+    font-size: 1rem;
   }
 
   .plain {
@@ -643,7 +674,7 @@ a:has([data-pending]) {
 .sub {
   display: block;
   color: var(--muted);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 400;
 }
 
@@ -664,7 +695,7 @@ a:has([data-pending]) {
 
 .table th {
   color: var(--muted);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 500;
 }
 
@@ -819,7 +850,7 @@ tr[data-overdue] td:first-child {
 .part-head {
   margin-block: 10px 4px;
   color: var(--muted);
-  font-size: 0.9375rem;
+  font-size: 1rem;
 }
 
 /* Без JS эти кнопки ничего не делают */
@@ -861,7 +892,7 @@ tr[data-overdue] td:first-child {
 
   .desk-nav a {
     padding-inline: 9px;
-    font-size: 0.9375rem;
+    font-size: 1rem;
   }
 
   .panel,
