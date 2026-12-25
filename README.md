@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Библиотека настольных игр клуба
 
-## Getting Started
+Сервис для клуба, который даёт участникам настольные игры домой. Участник видит, какие игры есть и какие
+можно взять сейчас. Дежурный выдаёт и принимает коробки, проверяет комплект и знает, у кого каждая игра.
 
-First, run the development server:
+Сайт: https://boardgame-library.vercel.app. На странице входа есть кнопка «Войти в демо», данные вымышленные.
+
+## Возможности
+
+- Каталог без входа: поиск, число игроков, категория, фильтр «есть на полке», ближайшая дата возврата.
+- Выдача экземпляра участнику и продление.
+- Приём возврата по списку деталей. Неполная коробка уходит на проверку, а не на полку.
+- Список игр на руках, просроченные сверху, и журнал всех выдач с поиском.
+- Участники, игры, комплекты и экземпляры: добавление, изменение, проверка, списание.
+
+## Правила клуба
+
+- Срок 7 или 14 дней, день срока включительно. «Сегодня» считается по Москве.
+- На руках у участника не больше 3 игр. С просрочкой или закрытой выдачей новую игру не дадут.
+- Продлить можно один раз на 7 дней, пока срок не прошёл.
+- Недостача, повреждение и утеря требуют комментария.
+- Возврат принимают всегда.
+
+Полностью правила и граничные случаи описаны в [docs/PRD.md](docs/PRD.md).
+
+## Запуск на своём компьютере
+
+Нужны Node.js 24 и Docker.
 
 ```bash
+npm ci
+
+docker run -d --name boardgame-pg -p 127.0.0.1:55432:5432 \
+  -e POSTGRES_PASSWORD=dev -e POSTGRES_DB=dev postgres:17-alpine
+
+export DATABASE_URL=postgres://postgres:dev@127.0.0.1:55432/dev
+export DATABASE_URL_UNPOOLED=$DATABASE_URL
+export STAFF_PASSWORD=любой-пароль
+export SESSION_SECRET=$(openssl rand -hex 32)
+export DEMO_MODE=1
+
+npm run db:migrate
+npm run db:seed
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Откройте http://localhost:3000. Демо-данные заполняются только при `DEMO_MODE=1` и только в пустую базу.
+Для настоящего клуба `DEMO_MODE` не задавайте: тогда войти можно только по паролю. Все переменные описаны в
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Проверки
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Тесты идут на настоящем PostgreSQL и запускаются только на базе с именем `test`:
 
-## Learn More
+```bash
+docker exec boardgame-pg createdb -U postgres test
+DATABASE_URL=postgres://postgres:dev@127.0.0.1:55432/test \
+DATABASE_URL_UNPOOLED=postgres://postgres:dev@127.0.0.1:55432/test npm test
 
-To learn more about Next.js, take a look at the following resources:
+npm run lint
+npm run typecheck
+npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Устройство
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Next.js (App Router), PostgreSQL, запросы на чистом SQL через `pg`, без ORM и библиотек интерфейса.
 
-## Deploy on Vercel
+- `app/` страницы и серверные действия
+- `components/` части интерфейса
+- `lib/` правила клуба и запросы
+- `db/migrations/` схема базы, `scripts/` миграции и демо-данные
+- `tests/` проверка правил
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Подробнее: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
