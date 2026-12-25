@@ -760,7 +760,8 @@ tr[data-overdue] td:first-child {
   width: auto;
 }
 
-@media (min-width: 1081px) {
+/* Уже 1281px строка целиком не помещается рядом с формой выдачи */
+@media (min-width: 1281px) {
   .loans td:last-child {
     width: 1%;
   }
@@ -905,7 +906,7 @@ tr[data-overdue] td:first-child {
   }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 760px) {
   .h2 {
     font-size: 1.1875rem;
   }
