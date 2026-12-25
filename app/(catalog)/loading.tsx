@@ -1,0 +1,7 @@
+export default function Loading() {
+  return (
+    <p className="wrap" role="status">
+      Загружаем каталог…
+    </p>
+  );
+}

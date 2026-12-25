@@ -1,0 +1,73 @@
+.form {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.4fr) minmax(150px, 0.6fr) auto auto;
+  align-items: end;
+  gap: 16px 24px;
+}
+
+.categories {
+  grid-column: 1 / -1;
+}
+
+.categories > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+/* Цвет слева подсказывает, какие торцы искать на полке */
+.category {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 5px 14px 5px 11px;
+  border: 1.5px solid var(--field-line);
+  border-left: 12px solid var(--side, var(--field-line));
+  border-radius: 3px;
+  background: var(--surface);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.category:has(input:checked) {
+  border-color: var(--ink);
+  border-left-color: var(--side, var(--ink));
+  background: var(--ink);
+  color: #fff;
+}
+
+.category:has(input:focus-visible) {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.strategy {
+  --side: var(--red);
+}
+
+.family {
+  --side: var(--green);
+}
+
+.party {
+  --side: var(--yellow);
+}
+
+.coop {
+  --side: var(--blue);
+}
+
+.duel {
+  --side: var(--purple);
+}
+
+@media (max-width: 900px) {
+  .form {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .search {
+    grid-column: 1 / -1;
+  }
+}

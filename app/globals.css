@@ -382,3 +382,112 @@ fieldset {
     animation: none !important;
   }
 }
+
+/* Каталог и страница игры */
+
+.catalog-head {
+  display: grid;
+  gap: 24px;
+  padding-block: 20px 28px;
+}
+
+.catalog-head h1 {
+  margin-bottom: 8px;
+}
+
+.catalog-head > div > p {
+  max-width: 68ch;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+}
+
+.game {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 56px;
+  padding-top: 16px;
+}
+
+.game h2 {
+  margin-bottom: 8px;
+}
+
+.game-about {
+  display: grid;
+  align-content: start;
+  gap: 20px;
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 12px;
+  padding-block: 4px;
+}
+
+.facts dt {
+  color: var(--muted);
+}
+
+.lines {
+  list-style: none;
+}
+
+.lines li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 9px;
+  border-bottom: 1px solid var(--line);
+}
+
+.lines li > :last-child {
+  text-align: right;
+}
+
+.state {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.state::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 7px;
+  border: 2px solid var(--ink);
+}
+
+.state[data-state="available"]::before {
+  border-color: var(--green);
+  background: var(--green);
+}
+
+.state[data-state="overdue"] {
+  color: var(--red-dark);
+}
+
+.state[data-state="overdue"]::before {
+  border-color: var(--red);
+  background: var(--red);
+}
+
+.state[data-state="service"]::before {
+  background: var(--yellow);
+}
+
+.state[data-state="retired"]::before,
+.state[data-state="lost"]::before {
+  border-style: dashed;
+}
+
+@media (max-width: 900px) {
+  .game {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
