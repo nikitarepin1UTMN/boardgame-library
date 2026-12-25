@@ -137,6 +137,13 @@ describe("возврат", () => {
     expect((await returnLoan({ loanId: 3_000_000_000, outcome: "complete", note: "" })).ok).toBe(false);
   });
 
+  it("перенос строки из формы считает одним символом, как поле ввода", async () => {
+    const { loanId, copyId } = await addLoan();
+    const note = "а\r\n".repeat(499) + "аа";
+    expect(await returnLoan({ loanId, outcome: "incomplete", note })).toEqual({ ok: true, data: undefined });
+    expect((await copyRow(copyId)).note).toBe("а\n".repeat(499) + "аа");
+  });
+
   it("принимает просроченную игру от участника с закрытой выдачей", async () => {
     const { loanId, memberId } = await addLoan({ daysLeft: -10 });
     data(await setMemberBlocked(memberId, true));

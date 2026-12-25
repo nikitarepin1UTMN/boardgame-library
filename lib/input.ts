@@ -18,9 +18,12 @@ export function isIntBetween(value: unknown, min: number, max: number): value is
   return typeof value === "number" && Number.isInteger(value) && value >= min && value <= max;
 }
 
-/** PostgreSQL не принимает нулевой байт в тексте */
+/**
+ * PostgreSQL не принимает нулевой байт в тексте. Форма присылает перенос строки как \r\n,
+ * а maxLength в браузере считает его одним символом
+ */
 export function cleanText(value: unknown): string {
-  return typeof value === "string" ? value.replaceAll("\0", "").trim() : "";
+  return typeof value === "string" ? value.replaceAll("\0", "").replaceAll("\r\n", "\n").trim() : "";
 }
 
 /** Длина в символах, как её считает PostgreSQL */
