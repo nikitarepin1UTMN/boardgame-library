@@ -7,10 +7,11 @@ import { Submit, useForm } from "./form";
 import { RenewButton } from "./renew-button";
 
 export function NewCopyForm({ gameId }: { gameId: number }) {
-  const { pending, formProps, field, value, message } = useForm(createCopyAction.bind(null, gameId), { clear: true });
+  const { pending, formProps, field, value, message } = useForm(createCopyAction, { clear: true });
   const inventoryNo = field("inventoryNo");
   return (
     <form {...formProps} className="form">
+      <input type="hidden" name="id" value={gameId} />
       <div className="field">
         <label htmlFor={inventoryNo.id}>Инвентарный номер</label>
         <input {...inventoryNo} required maxLength={20} autoComplete="off" defaultValue={value("inventoryNo")} />
@@ -26,7 +27,7 @@ export function NewCopyForm({ gameId }: { gameId: number }) {
 
 /** Набор действий повторяет таблицу состояний в docs/PRD.md */
 export function CopyActions({ copy, loan }: { copy: StaffCopy; loan?: Loan }) {
-  const { pending, formProps, field, value, message } = useForm(copyAction.bind(null, copy.id));
+  const { pending, formProps, field, value, message } = useForm(copyAction);
   const { state } = copy;
   const note = field("note");
   const onLoan = state === "loaned" || state === "overdue";
@@ -47,6 +48,7 @@ export function CopyActions({ copy, loan }: { copy: StaffCopy; loan?: Loan }) {
         {state === "loaned" && loan && <RenewButton loan={loan} />}
         {(state === "retired" || state === "lost" || state === "service") && (
           <form {...formProps}>
+            <input type="hidden" name="id" value={copy.id} />
             <input type="hidden" name="intent" value="restore" />
             <Submit pending={pending} busy="Возвращаем…">
               Вернуть в фонд
@@ -57,6 +59,7 @@ export function CopyActions({ copy, loan }: { copy: StaffCopy; loan?: Loan }) {
           <details className="reveal">
             <summary className="btn">На проверку</summary>
             <form {...formProps} className="reveal-body">
+              <input type="hidden" name="id" value={copy.id} />
               <input type="hidden" name="intent" value="service" />
               <div className="field">
                 <label htmlFor={note.id}>Что проверить</label>
@@ -73,6 +76,7 @@ export function CopyActions({ copy, loan }: { copy: StaffCopy; loan?: Loan }) {
           <details className="reveal">
             <summary className="btn">Списать</summary>
             <form {...formProps} className="reveal-body">
+              <input type="hidden" name="id" value={copy.id} />
               <input type="hidden" name="intent" value="retire" />
               <p>
                 Списать {copy.inventoryNo}? Экземпляр исчезнет из каталога. Если передумаете, его можно вернуть в

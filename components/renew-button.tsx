@@ -12,9 +12,10 @@ function whyNot(loan: Loan) {
 }
 
 export function RenewButton({ loan }: { loan: Loan }) {
-  const { state, pending, formProps, message } = useForm(renewAction.bind(null, loan.id));
+  const { state, pending, formProps, message } = useForm(renewAction);
   return (
     <form {...formProps} className="inline-form">
+      <input type="hidden" name="id" value={loan.id} />
       {loan.canRenew ? (
         <Submit pending={pending} busy="Продлеваем…" className="btn">
           Продлить на {plural(RENEWAL_DAYS, "день", "дня", "дней")}

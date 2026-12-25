@@ -33,6 +33,7 @@ function GameForm({ action, game, submit }: { action: FormAction; game?: GameDet
 
   return (
     <form {...formProps} className="form">
+      {game && <input type="hidden" name="id" value={game.id} />}
       <div className="field">
         <label htmlFor={title.id}>Название</label>
         <input {...title} required maxLength={120} autoComplete="off" defaultValue={value("title", game?.title)} />
@@ -115,5 +116,5 @@ export function NewGameForm() {
 }
 
 export function EditGameForm({ game }: { game: GameDetails }) {
-  return <GameForm action={updateGameAction.bind(null, game.id)} game={game} submit="Сохранить игру" />;
+  return <GameForm action={updateGameAction} game={game} submit="Сохранить игру" />;
 }

@@ -12,6 +12,10 @@ export type FormState = {
 
 export type FormAction = (state: FormState, data: FormData) => Promise<FormState>;
 
+/**
+ * Номер записи передавайте скрытым полем, а не через action.bind: при отправке без JS
+ * bind внутри этого же компонента зацикливает серверный рендер React
+ */
 export function useForm(action: FormAction, { clear = false } = {}) {
   const [state, dispatch, pending] = useActionState(action, {});
   const ref = useRef<HTMLFormElement>(null);

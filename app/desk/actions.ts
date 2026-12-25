@@ -58,14 +58,18 @@ export async function issueAction(_: FormState, data: FormData): Promise<FormSta
   return answer(result, data, result.ok ? `Игра выдана. Вернуть до ${formatDate(result.data.dueOn)}` : "");
 }
 
-export async function renewAction(loanId: number, _: FormState, data: FormData): Promise<FormState> {
+export async function renewAction(_: FormState, data: FormData): Promise<FormState> {
   await requireStaff();
+  const loanId = toId(text(data, "id"));
+  if (!loanId) return refuse(data, STALE);
   const result = await renewLoan(loanId);
   return answer(result, data, result.ok ? `Продлено до ${formatDate(result.data.dueOn)}` : "");
 }
 
-export async function returnAction(loanId: number, _: FormState, data: FormData): Promise<FormState> {
+export async function returnAction(_: FormState, data: FormData): Promise<FormState> {
   await requireStaff();
+  const loanId = toId(text(data, "id"));
+  if (!loanId) return refuse(data, STALE);
   const loan = await getLoan(loanId);
   if (!loan) return refuse(data, STALE);
 
@@ -98,8 +102,10 @@ export async function returnAction(loanId: number, _: FormState, data: FormData)
   redirect(`/desk?returned=${loanId}`);
 }
 
-export async function copyAction(copyId: number, _: FormState, data: FormData): Promise<FormState> {
+export async function copyAction(_: FormState, data: FormData): Promise<FormState> {
   await requireStaff();
+  const copyId = toId(text(data, "id"));
+  if (!copyId) return refuse(data, STALE);
   switch (text(data, "intent")) {
     case "service":
       return answer(await sendCopyToService(copyId, text(data, "note")), data, "Экземпляр отправлен на проверку");
@@ -112,8 +118,10 @@ export async function copyAction(copyId: number, _: FormState, data: FormData): 
   }
 }
 
-export async function createCopyAction(gameId: number, _: FormState, data: FormData): Promise<FormState> {
+export async function createCopyAction(_: FormState, data: FormData): Promise<FormState> {
   await requireStaff();
+  const gameId = toId(text(data, "id"));
+  if (!gameId) return refuse(data, STALE);
   const inventoryNo = text(data, "inventoryNo");
   return answer(await createCopy({ gameId, inventoryNo }), data, `Экземпляр ${inventoryNo.trim()} добавлен`);
 }
@@ -130,13 +138,17 @@ export async function createMemberAction(_: FormState, data: FormData): Promise<
   redirect(`/desk/members/${result.data.id}?created=1`);
 }
 
-export async function updateMemberAction(id: number, _: FormState, data: FormData): Promise<FormState> {
+export async function updateMemberAction(_: FormState, data: FormData): Promise<FormState> {
   await requireStaff();
+  const id = toId(text(data, "id"));
+  if (!id) return refuse(data, STALE);
   return answer(await updateMember(id, memberInput(data)), data, "Данные участника сохранены");
 }
 
-export async function blockMemberAction(id: number, _: FormState, data: FormData): Promise<FormState> {
+export async function blockMemberAction(_: FormState, data: FormData): Promise<FormState> {
   await requireStaff();
+  const id = toId(text(data, "id"));
+  if (!id) return refuse(data, STALE);
   const blocked = text(data, "blocked") === "1";
   return answer(
     await setMemberBlocked(id, blocked),
@@ -170,7 +182,9 @@ export async function createGameAction(_: FormState, data: FormData): Promise<Fo
   redirect(`/desk/games/${result.data.id}?created=1`);
 }
 
-export async function updateGameAction(id: number, _: FormState, data: FormData): Promise<FormState> {
+export async function updateGameAction(_: FormState, data: FormData): Promise<FormState> {
   await requireStaff();
+  const id = toId(text(data, "id"));
+  if (!id) return refuse(data, STALE);
   return answer(await updateGame(id, gameInput(data)), data, "Игра сохранена");
 }

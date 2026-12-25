@@ -13,7 +13,7 @@ const RESULT: Record<Outcome, string> = {
 };
 
 export function ReturnForm({ loanId, parts }: { loanId: number; parts: GamePart[] }) {
-  const { state, pending, formProps, field, value, message } = useForm(returnAction.bind(null, loanId));
+  const { state, pending, formProps, field, value, message } = useForm(returnAction);
   const [present, setPresent] = useState(() => new Set(state.values?.part?.map(Number)));
   const [outcome, setOutcome] = useState(value("outcome"));
   const [note, setNote] = useState(value("note"));
@@ -43,6 +43,7 @@ export function ReturnForm({ loanId, parts }: { loanId: number; parts: GamePart[
 
   return (
     <form {...formProps} className="form return-form">
+      <input type="hidden" name="id" value={loanId} />
       {parts.length > 0 && (
         <fieldset className="parts">
           <legend className="h2">Что есть в коробке</legend>

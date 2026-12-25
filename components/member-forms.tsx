@@ -11,6 +11,7 @@ function MemberForm({ action, member, submit }: { action: FormAction; member?: M
   const contact = field("contact");
   return (
     <form {...formProps} className="form">
+      {member && <input type="hidden" name="id" value={member.id} />}
       <div className="field">
         <label htmlFor={name.id}>Имя и фамилия</label>
         <input {...name} required maxLength={120} autoComplete="off" defaultValue={value("name", member?.name)} />
@@ -36,13 +37,14 @@ export function NewMemberForm() {
 }
 
 export function EditMemberForm({ member }: { member: Member }) {
-  return <MemberForm action={updateMemberAction.bind(null, member.id)} member={member} submit="Сохранить" />;
+  return <MemberForm action={updateMemberAction} member={member} submit="Сохранить" />;
 }
 
 export function BlockMemberForm({ member }: { member: Member }) {
-  const { pending, formProps, message } = useForm(blockMemberAction.bind(null, member.id));
+  const { pending, formProps, message } = useForm(blockMemberAction);
   return (
     <form {...formProps} className="form">
+      <input type="hidden" name="id" value={member.id} />
       <input type="hidden" name="blocked" value={member.blocked ? "0" : "1"} />
       <p>
         {member.blocked
