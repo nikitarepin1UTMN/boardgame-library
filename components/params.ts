@@ -8,3 +8,8 @@ export function one(value: string | string[] | undefined) {
 export function toId(value: unknown) {
   return typeof value === "string" && /^[1-9]\d{0,8}$/.test(value) ? Number(value) : null;
 }
+
+export function toPage(value: string | string[] | undefined) {
+  const page = toId(one(value));
+  return page && page <= 100_000 ? page : 1;
+}

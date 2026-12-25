@@ -1,4 +1,4 @@
-import { CLUB_TIME_ZONE, type GameSummary, type Loan } from "@/lib/types";
+import { CLUB_TIME_ZONE, type GamePart, type GameSummary, type Loan } from "@/lib/types";
 
 const rules = new Intl.PluralRules("ru");
 
@@ -45,4 +45,8 @@ export function dueText({ daysLeft }: Pick<Loan, "daysLeft">) {
   if (daysLeft === 0) return "Вернуть сегодня";
   if (daysLeft === 1) return "Вернуть завтра";
   return `Осталось ${plural(daysLeft, "день", "дня", "дней")}`;
+}
+
+export function partsText(parts: GamePart[]) {
+  return `Не хватает: ${parts.map((part) => `${part.name} (${part.quantity} шт.)`).join(", ")}`;
 }
