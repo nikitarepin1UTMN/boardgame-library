@@ -491,3 +491,392 @@ fieldset {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Рабочее место дежурного */
+
+.desk {
+  display: grid;
+  gap: 24px;
+}
+
+.desk > * {
+  min-width: 0;
+}
+
+.desk-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.desk-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  list-style: none;
+}
+
+.desk-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 16px;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.desk-nav a:hover {
+  text-decoration: underline;
+}
+
+.desk-nav a[aria-current] {
+  background: var(--ink);
+  color: #fff;
+}
+
+.h2 {
+  font: 400 1.375rem/1.25 var(--display);
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 32px;
+}
+
+.stats > div {
+  display: flex;
+  gap: 8px;
+}
+
+.stats dd {
+  font-weight: 700;
+}
+
+.stats [data-overdue] {
+  color: var(--red-dark);
+  font-weight: 600;
+}
+
+.desk-main {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  align-items: start;
+  gap: 32px;
+}
+
+.desk-main.reverse {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+}
+
+.desk-main section > :is(h1, h2, h3) {
+  margin-bottom: 14px;
+}
+
+.side {
+  display: grid;
+  gap: 32px;
+  min-width: 0;
+}
+
+.panel {
+  padding: 22px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.panel > h3 {
+  margin-bottom: 14px;
+}
+
+.narrow {
+  width: 100%;
+  max-width: 680px;
+}
+
+.lead {
+  margin-block: 10px 24px;
+}
+
+.title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.search {
+  display: flex;
+  align-items: end;
+  gap: 8px;
+  max-width: 560px;
+}
+
+.pages {
+  margin-top: 16px;
+}
+
+.strong {
+  font-weight: 600;
+}
+
+.sub {
+  display: block;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.table th,
+.table td {
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table th {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.loans td {
+  vertical-align: middle;
+}
+
+.due {
+  font-weight: 600;
+}
+
+[data-overdue] .due,
+.due-overdue {
+  color: var(--red-dark);
+  font-weight: 700;
+}
+
+tr[data-overdue] td:first-child {
+  box-shadow: inset 6px 0 var(--red);
+}
+
+.inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.inline-form .message {
+  width: auto;
+}
+
+/* Приём возврата */
+
+.return-form {
+  gap: 28px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.due-overdue {
+  margin-bottom: 16px;
+}
+
+.parts {
+  width: 100%;
+}
+
+.parts ul {
+  margin-block: 10px 14px;
+  list-style: none;
+}
+
+.parts li {
+  border-bottom: 1px solid var(--line);
+}
+
+.parts .choice {
+  min-height: 48px;
+}
+
+.quantity {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.outcome {
+  align-items: start;
+  padding-block: 8px;
+}
+
+.outcome:has(:disabled) {
+  color: var(--muted);
+  cursor: default;
+}
+
+.confirm-lost {
+  display: none;
+  padding: 8px 14px;
+  border: 2px solid var(--red);
+  font-weight: 600;
+}
+
+.return-form:has([value="lost"]:checked) .confirm-lost {
+  display: flex;
+}
+
+/* Игра и экземпляры */
+
+.copies {
+  margin-bottom: 24px;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.copies > li {
+  display: grid;
+  grid-template-columns: minmax(150px, 220px) minmax(0, 1fr);
+  gap: 12px 20px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-top: 0;
+  background: var(--surface);
+}
+
+.copies > li[data-overdue] {
+  box-shadow: inset 6px 0 var(--red);
+}
+
+.copy-actions {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+
+.actions > .reveal[open] {
+  flex-basis: 100%;
+}
+
+.part-rows {
+  width: 100%;
+}
+
+.part-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 88px auto;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.part-head {
+  margin-block: 10px 4px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+/* Без JS эти кнопки ничего не делают */
+@media (scripting: none) {
+  .needs-js {
+    display: none;
+  }
+}
+
+.login-form {
+  width: 100%;
+  margin-top: 8px;
+}
+
+@media (max-width: 1080px) {
+  .desk-main,
+  .desk-main.reverse {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .h2 {
+    font-size: 1.1875rem;
+  }
+
+  .desk-nav {
+    align-items: end;
+  }
+
+  .desk-nav a {
+    padding-inline: 10px;
+  }
+
+  .panel,
+  .return-form {
+    padding: 16px;
+  }
+
+  .copies > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .table,
+  .table tbody,
+  .table tr,
+  .table td {
+    display: block;
+  }
+
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .table {
+    border-bottom: 0;
+  }
+
+  .table tr {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  tr[data-overdue] {
+    box-shadow: inset 6px 0 var(--red);
+  }
+
+  tr[data-overdue] td:first-child {
+    box-shadow: none;
+  }
+
+  .table td {
+    padding: 3px 0;
+    border: 0;
+  }
+
+  .table td[data-label] {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    column-gap: 10px;
+  }
+
+  .table td[data-label]::before {
+    content: attr(data-label);
+    grid-row: span 3;
+    color: var(--muted);
+  }
+
+  .table td:not([data-label]) {
+    padding-top: 10px;
+  }
+}
