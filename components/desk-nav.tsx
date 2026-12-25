@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const links = [
-  ["/desk", "Выдача и возврат"],
+  ["/desk", "Выдача"],
   ["/desk/journal", "Журнал"],
   ["/desk/members", "Участники"],
   ["/desk/games", "Игры"],

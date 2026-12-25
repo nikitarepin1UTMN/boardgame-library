@@ -12,7 +12,7 @@ export function CatalogFilters({ current }: { current: Filters }) {
   const { values, pending, set, apply, formProps } = useQueryForm(current);
   return (
     <form {...formProps} role="search" className={styles.form} aria-busy={pending}>
-      <div className={`field ${styles.search}`}>
+      <div className="field">
         <label htmlFor="q">Название игры</label>
         <input
           id="q"
@@ -23,6 +23,7 @@ export function CatalogFilters({ current }: { current: Filters }) {
           onChange={(event) => set({ q: event.target.value })}
         />
       </div>
+      <button className="btn">Найти</button>
       <div className="field">
         <label htmlFor="players">Сколько вас</label>
         <select
@@ -49,7 +50,6 @@ export function CatalogFilters({ current }: { current: Filters }) {
         />
         Есть на полке
       </label>
-      <button className="btn">Найти</button>
       <fieldset className={styles.categories}>
         <legend className="legend">Категория</legend>
         <div>

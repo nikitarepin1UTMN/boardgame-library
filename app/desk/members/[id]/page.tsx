@@ -54,17 +54,7 @@ export default async function MemberPage({
           </Link>
         )}
       </div>
-      <div className="desk-main">
-        <div className="side">
-          <section className="panel">
-            <h2>Данные</h2>
-            <EditMemberForm member={member} />
-          </section>
-          <section className="panel">
-            <h2>Выдача</h2>
-            <BlockMemberForm member={member} />
-          </section>
-        </div>
+      <div className="desk-main reverse member">
         <div className="side">
           <section>
             <h2>Игры на руках</h2>
@@ -78,6 +68,16 @@ export default async function MemberPage({
               <p>{page > 1 ? "На этой странице записей нет." : "Участник ещё не брал игры."}</p>
             )}
             <Pages path={`/desk/members/${member.id}`} page={page} hasMore={history.hasMore} />
+          </section>
+        </div>
+        <div className="side">
+          <section className="panel">
+            <h2>Данные</h2>
+            <EditMemberForm member={member} />
+          </section>
+          <section className="panel">
+            <h2>Выдача</h2>
+            <BlockMemberForm member={member} />
           </section>
         </div>
       </div>

@@ -7,7 +7,7 @@ import { Submit, useForm } from "./form";
 
 function whyNot(loan: Loan) {
   if (loan.renewals > 0) return "Уже продлена";
-  if (loan.overdue) return "Просроченную не продлить";
+  if (loan.overdue) return "Не продлить: просрочена";
   return "Участнику закрыта выдача";
 }
 

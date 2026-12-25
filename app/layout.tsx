@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Dela_Gothic_One, Golos_Text } from "next/font/google";
 import Link from "next/link";
+import { SectionLink } from "@/components/section-link";
 import "./globals.css";
 
 const display = Dela_Gothic_One({
@@ -35,9 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Link href="/" className="site-name">
             Библиотека настольных игр
           </Link>
-          <Link href="/desk" className="site-link">
-            Для дежурного
-          </Link>
+          <SectionLink />
         </header>
         <main id="main" tabIndex={-1}>
           {children}

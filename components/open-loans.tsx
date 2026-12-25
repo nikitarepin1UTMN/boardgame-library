@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Loan } from "@/lib/types";
-import { dueText, formatDate, formatMoment } from "./format";
+import { dueText, formatDate } from "./format";
 import { RenewButton } from "./renew-button";
 
 export function OpenLoans({ loans, withMember = true }: { loans: Loan[]; withMember?: boolean }) {
@@ -31,9 +31,7 @@ export function OpenLoans({ loans, withMember = true }: { loans: Loan[]; withMem
             )}
             <td data-label="Срок">
               <span className="due">{dueText(loan)}</span>
-              <span className="sub">
-                до {formatDate(loan.dueOn)}, выдана {formatMoment(loan.issuedAt)}
-              </span>
+              <span className="sub">до {formatDate(loan.dueOn)}</span>
             </td>
             <td>
               <div className="actions">

@@ -40,7 +40,7 @@ function answer(result: Result<unknown>, data: FormData, message: string): FormS
   return { ok: true, message };
 }
 
-const STALE = "Страница устарела. Обновите её и повторите.";
+const STALE = "Страница устарела. Обновите её и повторите";
 
 export async function logoutAction() {
   await requireStaff();
@@ -52,16 +52,16 @@ export async function issueAction(_: FormState, data: FormData): Promise<FormSta
   await requireStaff();
   const memberId = toId(text(data, "memberId"));
   const copyId = toId(text(data, "copyId"));
-  if (!memberId) return refuse(data, "Выберите участника.", "memberId");
-  if (!copyId) return refuse(data, "Выберите экземпляр.", "copyId");
+  if (!memberId) return refuse(data, "Выберите участника", "memberId");
+  if (!copyId) return refuse(data, "Выберите экземпляр", "copyId");
   const result = await issueLoan({ copyId, memberId, days: integer(text(data, "days")) });
-  return answer(result, data, result.ok ? `Игра выдана. Вернуть до ${formatDate(result.data.dueOn)}.` : "");
+  return answer(result, data, result.ok ? `Игра выдана. Вернуть до ${formatDate(result.data.dueOn)}` : "");
 }
 
 export async function renewAction(loanId: number, _: FormState, data: FormData): Promise<FormState> {
   await requireStaff();
   const result = await renewLoan(loanId);
-  return answer(result, data, result.ok ? `Продлено до ${formatDate(result.data.dueOn)}.` : "");
+  return answer(result, data, result.ok ? `Продлено до ${formatDate(result.data.dueOn)}` : "");
 }
 
 export async function returnAction(loanId: number, _: FormState, data: FormData): Promise<FormState> {
@@ -77,14 +77,14 @@ export async function returnAction(loanId: number, _: FormState, data: FormData)
 
   if (chosen === "lost") {
     if (text(data, "confirmLost") !== "1") {
-      return refuse(data, "Подтвердите, что игра утеряна.", "confirmLost");
+      return refuse(data, "Подтвердите, что игра утеряна", "confirmLost");
     }
     outcome = "lost";
   } else if (chosen === "" && present.size === 0) {
-    return refuse(data, "Отметьте детали, которые есть в коробке, или выберите итог.", "outcome");
+    return refuse(data, "Отметьте детали, которые есть в коробке, или выберите итог", "outcome");
   } else if (missing.length > 0) {
     if (chosen === "complete") {
-      return refuse(data, "Отмечены не все детали. Отметьте остальные или выберите недостачу.", "outcome");
+      return refuse(data, "Отмечены не все детали. Отметьте остальные или выберите недостачу", "outcome");
     }
     outcome = "incomplete";
     note ||= partsText(missing);
@@ -102,11 +102,11 @@ export async function copyAction(copyId: number, _: FormState, data: FormData): 
   await requireStaff();
   switch (text(data, "intent")) {
     case "service":
-      return answer(await sendCopyToService(copyId, text(data, "note")), data, "Экземпляр отправлен на проверку.");
+      return answer(await sendCopyToService(copyId, text(data, "note")), data, "Экземпляр отправлен на проверку");
     case "restore":
-      return answer(await restoreCopy(copyId), data, "Экземпляр снова на полке.");
+      return answer(await restoreCopy(copyId), data, "Экземпляр снова на полке");
     case "retire":
-      return answer(await retireCopy(copyId), data, "Экземпляр списан.");
+      return answer(await retireCopy(copyId), data, "Экземпляр списан");
     default:
       return refuse(data, STALE);
   }
@@ -115,7 +115,7 @@ export async function copyAction(copyId: number, _: FormState, data: FormData): 
 export async function createCopyAction(gameId: number, _: FormState, data: FormData): Promise<FormState> {
   await requireStaff();
   const inventoryNo = text(data, "inventoryNo");
-  return answer(await createCopy({ gameId, inventoryNo }), data, `Экземпляр ${inventoryNo.trim()} добавлен.`);
+  return answer(await createCopy({ gameId, inventoryNo }), data, `Экземпляр ${inventoryNo.trim()} добавлен`);
 }
 
 function memberInput(data: FormData): MemberInput {
@@ -132,7 +132,7 @@ export async function createMemberAction(_: FormState, data: FormData): Promise<
 
 export async function updateMemberAction(id: number, _: FormState, data: FormData): Promise<FormState> {
   await requireStaff();
-  return answer(await updateMember(id, memberInput(data)), data, "Данные участника сохранены.");
+  return answer(await updateMember(id, memberInput(data)), data, "Данные участника сохранены");
 }
 
 export async function blockMemberAction(id: number, _: FormState, data: FormData): Promise<FormState> {
@@ -141,7 +141,7 @@ export async function blockMemberAction(id: number, _: FormState, data: FormData
   return answer(
     await setMemberBlocked(id, blocked),
     data,
-    blocked ? "Выдача закрыта. Вернуть игры участник сможет." : "Выдача открыта.",
+    blocked ? "Выдача закрыта. Вернуть игры участник сможет" : "Выдача открыта",
   );
 }
 
@@ -172,5 +172,5 @@ export async function createGameAction(_: FormState, data: FormData): Promise<Fo
 
 export async function updateGameAction(id: number, _: FormState, data: FormData): Promise<FormState> {
   await requireStaff();
-  return answer(await updateGame(id, gameInput(data)), data, "Игра сохранена.");
+  return answer(await updateGame(id, gameInput(data)), data, "Игра сохранена");
 }

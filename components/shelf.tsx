@@ -5,10 +5,9 @@ import { formatDate, minutes, players } from "./format";
 import styles from "./shelf.module.css";
 
 function availability(game: GameSummary) {
-  if (game.copiesAvailable > 0) return `На полке ${game.copiesAvailable} из ${game.copiesTotal}`;
-  if (game.nextDueOn) return `Вернётся ${formatDate(game.nextDueOn)}`;
-  if (game.copiesTotal === 0) return "Нет экземпляров";
-  return "Сейчас нет на полке";
+  if (game.copiesAvailable > 0) return ["На полке", `${game.copiesAvailable} из ${game.copiesTotal}`];
+  if (game.nextDueOn) return ["Вернётся", formatDate(game.nextDueOn)];
+  return game.copiesTotal === 0 ? ["Нет", "экземпляров"] : ["Сейчас нет", "на полке"];
 }
 
 /** Торец коробки. В стопке это ссылка, на странице игры просто заголовок */
@@ -16,14 +15,15 @@ export function Box({ game, heading = false }: { game: GameSummary; heading?: bo
   const length = Math.min(game.minutes, 240);
   const style = {
     "--thickness": `${62 + length / 2}px`,
-    "--title-size": `${1.1875 + length / 400}rem`,
+    "--title-size": heading ? undefined : `${1.1875 + length / 400}rem`,
     // Настоящие коробки в стопке разного размера и лежат неровно
     ...(!heading && {
       "--width": `${[100, 95, 98, 92][game.id % 4]}%`,
       "--shift": `${[0, 3, 1, 5][game.id % 4]}%`,
     }),
   } as CSSProperties;
-  const className = `${styles.box} ${styles[game.category]} ${game.copiesAvailable > 0 ? "" : styles.gone}`;
+  const className = `${styles.box} ${heading ? styles.heading : ""} ${styles[game.category]} ${game.copiesAvailable > 0 ? "" : styles.gone}`;
+  const [status, detail] = availability(game);
   const Title = heading ? "h1" : "span";
   const content = (
     <>
@@ -33,7 +33,9 @@ export function Box({ game, heading = false }: { game: GameSummary; heading?: bo
           {players(game)}, {minutes(game.minutes)}
         </span>
       </span>
-      <span className={styles.sticker}>{availability(game)}</span>
+      <span className={styles.sticker}>
+        {status} <span className={styles.detail}>{detail}</span>
+      </span>
     </>
   );
   return heading ? (
@@ -51,7 +53,10 @@ const STACK = 3;
 
 export function Shelves({ games }: { games: GameSummary[] }) {
   const stacks = Array.from({ length: Math.ceil(games.length / STACK) }, (_, i) =>
-    games.slice(i * STACK, (i + 1) * STACK),
+    // Пустые места наверху стопки: коробка не может лежать на пустоте
+    games
+      .slice(i * STACK, (i + 1) * STACK)
+      .sort((a, b) => Number(a.copiesAvailable > 0) - Number(b.copiesAvailable > 0)),
   );
   return (
     <div className={styles.shelves}>

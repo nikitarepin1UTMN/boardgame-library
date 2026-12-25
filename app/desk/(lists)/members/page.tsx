@@ -30,7 +30,7 @@ export default async function MembersPage({ searchParams }: { searchParams: Sear
             <tr>
               <th scope="col">Участник</th>
               <th scope="col">Билет</th>
-              <th scope="col">Как связаться</th>
+              <th scope="col">Контакт</th>
               <th scope="col">На руках</th>
               <th scope="col">Выдача</th>
             </tr>
@@ -44,10 +44,12 @@ export default async function MembersPage({ searchParams }: { searchParams: Sear
                   </Link>
                 </td>
                 <td data-label="Билет">{member.cardNo}</td>
-                <td data-label="Как связаться">{member.contact || "Не указано"}</td>
+                <td data-label="Контакт">{member.contact || "Не указано"}</td>
                 <td data-label="На руках">
-                  {member.openLoans}
-                  {member.overdueLoans > 0 && <span className="due">, просрочено {member.overdueLoans}</span>}
+                  <span>
+                    {member.openLoans}
+                    {member.overdueLoans > 0 && <span className="due">, просрочено {member.overdueLoans}</span>}
+                  </span>
                 </td>
                 <td data-label="Выдача">{member.blocked ? "Закрыта" : "Открыта"}</td>
               </tr>

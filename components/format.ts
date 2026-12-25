@@ -10,13 +10,13 @@ export function plural(n: number, one: string, few: string, many: string) {
 
 const clubDay = new Intl.DateTimeFormat("en-CA", { timeZone: CLUB_TIME_ZONE });
 
-/** Дата YYYY-MM-DD словами: «8 января», у другого года ещё и год */
+/** Дата YYYY-MM-DD словами: «8 января». Год нужен, только если до даты больше полугода */
 export function formatDate(day: string) {
-  const sameYear = day.slice(0, 4) === clubDay.format(new Date()).slice(0, 4);
+  const near = Math.abs(Date.parse(day) - Date.now()) < 180 * 24 * 60 * 60 * 1000;
   return new Intl.DateTimeFormat("ru", {
     day: "numeric",
     month: "long",
-    year: sameYear ? undefined : "numeric",
+    year: near ? undefined : "numeric",
     timeZone: "UTC",
   })
     .format(new Date(`${day}T00:00:00Z`))

@@ -291,7 +291,7 @@ fieldset {
 
 .field-row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px 16px;
   width: 100%;
 }
@@ -572,6 +572,10 @@ fieldset {
   grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
 }
 
+.desk-main.reverse.member {
+  grid-template-columns: minmax(0, 1fr) 360px;
+}
+
 .desk-main section > :is(h1, h2, h3) {
   margin-bottom: 14px;
 }
@@ -607,6 +611,10 @@ fieldset {
   align-items: center;
   justify-content: space-between;
   gap: 12px 24px;
+}
+
+[role="search"] .btn {
+  min-height: 44px;
 }
 
 .search {
@@ -679,6 +687,26 @@ tr[data-overdue] td:first-child {
 
 .inline-form .message {
   width: auto;
+}
+
+@media (min-width: 1081px) {
+  .loans td:last-child {
+    width: 1%;
+  }
+
+  .loans .due {
+    white-space: nowrap;
+  }
+
+  .loans .actions,
+  .loans .inline-form {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+
+  .loans .message {
+    white-space: normal;
+  }
 }
 
 /* Приём возврата */
@@ -800,7 +828,8 @@ tr[data-overdue] td:first-child {
 
 @media (max-width: 1080px) {
   .desk-main,
-  .desk-main.reverse {
+  .desk-main.reverse,
+  .desk-main.reverse.member {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -811,11 +840,20 @@ tr[data-overdue] td:first-child {
   }
 
   .desk-nav {
+    flex-direction: column-reverse;
     align-items: end;
+    gap: 10px;
+  }
+
+  .desk-nav ul {
+    width: 100%;
+    gap: 0;
+    justify-content: space-between;
   }
 
   .desk-nav a {
-    padding-inline: 10px;
+    padding-inline: 9px;
+    font-size: 0.9375rem;
   }
 
   .panel,
@@ -825,6 +863,19 @@ tr[data-overdue] td:first-child {
 
   .copies > li {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .part-head {
+    display: none;
+  }
+
+  .part-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    margin-block: 12px 18px;
+  }
+
+  .part-row > :first-child {
+    grid-column: 1 / -1;
   }
 
   .table,
@@ -879,4 +930,8 @@ tr[data-overdue] td:first-child {
   .table td:not([data-label]) {
     padding-top: 10px;
   }
+}
+
+input::placeholder {
+  color: var(--muted);
 }

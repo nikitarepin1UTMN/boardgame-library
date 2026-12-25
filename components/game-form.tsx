@@ -71,10 +71,11 @@ function GameForm({ action, game, submit }: { action: FormAction; game?: GameDet
         </div>
         {rows.map((row, index) => (
           <div key={row.key} className="part-row">
-            <input name="partName" aria-label={`Деталь ${index + 1}`} maxLength={80} autoComplete="off" defaultValue={row.name} />
+            <input name="partName" aria-label={`Деталь ${index + 1}`} placeholder="Деталь" maxLength={80} autoComplete="off" defaultValue={row.name} />
             <input
               name="partQuantity"
               aria-label={`Деталь ${index + 1}, штук`}
+              placeholder="Штук"
               type="number"
               inputMode="numeric"
               min={1}

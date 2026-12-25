@@ -75,7 +75,7 @@ a.box:focus-visible {
 /* Библиотечная наклейка с наличием */
 .sticker {
   flex: none;
-  max-width: 104px;
+  min-width: 88px;
   padding: 4px 9px;
   background: #fff;
   color: var(--ink);
@@ -83,6 +83,15 @@ a.box:focus-visible {
   font-weight: 600;
   line-height: 1.25;
   text-align: center;
+}
+
+.detail {
+  display: block;
+  white-space: nowrap;
+}
+
+.heading {
+  --title-size: 2.25rem;
 }
 
 /* Коробки на полке нет: остался контур */
@@ -154,7 +163,7 @@ a.box:focus-visible {
     padding-right: 10px;
   }
 
-  .sticker {
-    max-width: 92px;
+  .heading {
+    --title-size: 1.5rem;
   }
 }
