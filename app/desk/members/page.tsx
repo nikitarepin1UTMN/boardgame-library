@@ -17,12 +17,7 @@ export default async function MembersPage({ searchParams }: { searchParams: Sear
   return (
     <>
       <h1>Участники</h1>
-      <details className="reveal">
-        <summary className="btn btn-main">Новый участник</summary>
-        <div className="reveal-body narrow">
-          <NewMemberForm />
-        </div>
-      </details>
+      <NewMemberForm />
       <SearchForm q={q} label="Имя, билет или контакт" />
       {members.length > 0 ? (
         <table className="table">

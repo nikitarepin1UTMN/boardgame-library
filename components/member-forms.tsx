@@ -2,10 +2,10 @@
 
 import { blockMemberAction, createMemberAction, updateMemberAction } from "@/app/desk/actions";
 import type { Member } from "@/lib/types";
-import { Submit, useForm, type FormAction } from "./form";
+import { Submit, useForm } from "./form";
 
-function MemberForm({ action, member, submit }: { action: FormAction; member?: Member; submit: string }) {
-  const { pending, formProps, field, value, message } = useForm(action);
+function MemberForm({ form, member, submit }: { form: ReturnType<typeof useForm>; member?: Member; submit: string }) {
+  const { pending, formProps, field, value, message } = form;
   const name = field("name");
   const cardNo = field("cardNo");
   const contact = field("contact");
@@ -33,11 +33,20 @@ function MemberForm({ action, member, submit }: { action: FormAction; member?: M
 }
 
 export function NewMemberForm() {
-  return <MemberForm action={createMemberAction} submit="Добавить участника" />;
+  const form = useForm(createMemberAction);
+  return (
+    // Без JS после отказа страница собирается заново: в закрытом блоке причину не видно
+    <details className="reveal" open={Boolean(form.state.message)}>
+      <summary className="btn btn-main">Новый участник</summary>
+      <div className="reveal-body narrow">
+        <MemberForm form={form} submit="Добавить участника" />
+      </div>
+    </details>
+  );
 }
 
 export function EditMemberForm({ member }: { member: Member }) {
-  return <MemberForm action={updateMemberAction} member={member} submit="Сохранить" />;
+  return <MemberForm form={useForm(updateMemberAction)} member={member} submit="Сохранить" />;
 }
 
 export function BlockMemberForm({ member }: { member: Member }) {
