@@ -45,7 +45,7 @@ export default async function DeskPage({ searchParams }: { searchParams: SearchP
         {stats.onLoan === 0 ? "Все игры в клубе" : `На руках ${plural(stats.onLoan, "игра", "игры", "игр")}`}
         {stats.overdue > 0 && (
           <>
-            , <strong>{plural(stats.overdue, "просрочена", "просрочены", "просрочены")}</strong>
+            , <strong>{plural(stats.overdue, "просрочена", "просрочены", "просрочено")}</strong>
           </>
         )}
         . На полке {plural(stats.available, "коробка", "коробки", "коробок")}

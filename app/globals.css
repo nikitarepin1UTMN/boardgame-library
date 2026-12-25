@@ -625,7 +625,7 @@ a:has([data-pending]) {
 
 .desk-main {
   display: grid;
-  grid-template-columns: 360px minmax(0, 1fr);
+  grid-template-columns: 320px minmax(0, 1fr);
   align-items: start;
   gap: 32px;
 }
@@ -724,6 +724,15 @@ a:has([data-pending]) {
 
 .loans td {
   vertical-align: middle;
+}
+
+.table td {
+  overflow-wrap: break-word;
+}
+
+/* В таблице ссылка в каждой ячейке, поэтому линия тише */
+.table td a:not(.btn, :hover) {
+  text-decoration: underline 1px var(--field-line);
 }
 
 .due {
@@ -991,6 +1000,20 @@ tr[data-overdue] td:first-child {
 
   .table td:not([data-label]) {
     padding-top: 10px;
+  }
+
+  /* Здесь и без подписей понятно, где игра, а где человек */
+  .loans td[data-label] {
+    display: block;
+  }
+
+  .loans td[data-label]::before {
+    content: none;
+  }
+
+  .loans .sub {
+    display: inline;
+    margin-left: 8px;
   }
 }
 

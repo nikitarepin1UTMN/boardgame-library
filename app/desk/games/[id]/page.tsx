@@ -37,7 +37,7 @@ export default async function DeskGamePage({
       {one(query.created) && <Flash>Игра добавлена. Теперь добавьте экземпляр, чтобы её можно было выдать.</Flash>}
       <div className="title-row">
         <h1>{game.title}</h1>
-        <Link href={`/games/${game.id}`} className="btn">
+        <Link href={`/games/${game.id}`}>
           Открыть в каталоге
         </Link>
       </div>

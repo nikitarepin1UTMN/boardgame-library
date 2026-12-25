@@ -85,7 +85,7 @@ function GameForm({ action, game, submit }: { action: FormAction; game?: GameDet
             />
             <button
               type="button"
-              className="btn needs-js"
+              className="btn-text needs-js"
               aria-label={`Убрать деталь ${index + 1}`}
               onClick={() => setRows(rows.filter((item) => item !== row))}
             >
