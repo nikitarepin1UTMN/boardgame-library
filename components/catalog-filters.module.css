@@ -1,70 +1,88 @@
 .form {
   display: grid;
-  grid-template-columns: minmax(220px, 1fr) auto 190px auto;
-  align-items: end;
-  gap: 16px 24px;
+  gap: 20px;
 }
 
-.categories {
-  grid-column: 1 / -1;
-}
-
-.categories > div {
+.phrase {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 5px;
+  gap: 8px 14px;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.3;
 }
 
-/* Цвет слева подсказывает, какие торцы искать на полке */
-.category {
-  display: inline-flex;
-  align-items: center;
-  min-height: 40px;
-  padding: 5px 14px 5px 11px;
-  border: 1.5px solid var(--field-line);
-  border-left: 12px solid var(--side, var(--field-line));
-  border-radius: 3px;
-  background: var(--surface);
-  font-weight: 500;
+.phrase select {
+  --side: var(--ink);
+  appearance: none;
+  field-sizing: content;
+  width: auto;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 0 30px 0 2px;
+  border: 0;
+  border-bottom: 5px solid var(--side);
+  border-radius: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%231a2238' stroke-width='2.5'/%3E%3C/svg%3E")
+    right 6px center / 16px no-repeat;
+  font: inherit;
   cursor: pointer;
 }
 
-.category:has(input:checked) {
-  border-color: var(--ink);
-  border-left-color: var(--side, var(--ink));
-  background: var(--ink);
-  color: #fff;
+.phrase select:hover {
+  background-color: #fff;
 }
 
-.category:has(input:focus-visible) {
-  outline: 3px solid var(--blue);
-  outline-offset: 2px;
+.phrase option {
+  font-size: 1.125rem;
+  font-weight: 400;
 }
 
-.strategy {
+.phrase .strategy {
   --side: var(--red);
 }
 
-.family {
+.phrase .family {
   --side: var(--green);
 }
 
-.party {
+.phrase .party {
   --side: var(--yellow);
 }
 
-.coop {
+.phrase .coop {
   --side: var(--blue);
 }
 
-.duel {
+.phrase .duel {
   --side: var(--purple);
 }
 
-@media (max-width: 900px) {
-  .form {
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: 12px;
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.row input[type="search"] {
+  flex: 0 1 320px;
+}
+
+.row :global(.choice) {
+  margin-left: 10px;
+}
+
+@media (max-width: 700px) {
+  .phrase {
+    font-size: 1.5rem;
+  }
+
+  .row input[type="search"] {
+    flex: 1 1 180px;
+  }
+
+  .row :global(.choice) {
+    margin-left: 0;
   }
 }

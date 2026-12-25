@@ -4,7 +4,7 @@ import { plural } from "@/components/format";
 import { one, type SearchParams } from "@/components/params";
 import { Shelves } from "@/components/shelf";
 import { listGames } from "@/lib/games";
-import { CATEGORY_LABELS } from "@/lib/types";
+import { CATEGORY_LABELS, MAX_OPEN_LOANS } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
@@ -31,23 +31,22 @@ export default async function CatalogPage({ searchParams }: { searchParams: Sear
     <>
       <div className="wrap catalog-head">
         <div>
-          <h1>Что взять с полки</h1>
+          <h1>Берите игры домой</h1>
           <p>
-            Выберите коробку и назовите её дежурному. Чем толще коробка, тем дольше партия. Пунктир на
-            месте коробки значит, что игру сейчас не взять.
+            До {MAX_OPEN_LOANS} коробок сразу, на неделю или две. Выберите игру и скажите дежурному название.
           </p>
         </div>
         <CatalogFilters current={filters} />
         <p role="status">
           {games.length > 0 && (
             <>
-              {filtered ? "Нашлось" : "В клубе"} {plural(games.length, "игра", "игры", "игр")}, можно взять
-              сейчас: {onShelf}.{" "}
+              {filtered ? "Нашлось" : "Всего"} {plural(games.length, "игра", "игры", "игр")}, сейчас на полке{" "}
+              {onShelf}.{" "}
             </>
           )}
-          {games.length === 0 && filtered && "Ничего не нашлось. Уберите часть условий или сбросьте все. "}
+          {games.length === 0 && filtered && "Такой игры в клубе нет. Попробуйте другое название или категорию. "}
           {games.length === 0 && !filtered && "В каталоге пока нет игр. Их добавляет дежурный. "}
-          {filtered && <Link href="/">Сбросить фильтры</Link>}
+          {filtered && <Link href="/">Показать все игры</Link>}
         </p>
       </div>
       {games.length > 0 && <Shelves games={games} />}

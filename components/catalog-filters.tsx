@@ -1,73 +1,97 @@
 "use client";
 
-import { CATEGORY_LABELS, type Category } from "@/lib/types";
+import type { Category } from "@/lib/types";
 import styles from "./catalog-filters.module.css";
 import { useQueryForm } from "./use-query-form";
 
 export type Filters = { q: string; players: string; category: string; available: string };
 
-const categories = [["", "Все"], ...Object.entries(CATEGORY_LABELS)] as [Category | "", string][];
+const PLAYERS = [
+  "один",
+  "двое",
+  "трое",
+  "четверо",
+  "пятеро",
+  "шестеро",
+  "семеро",
+  "восемь",
+  "девять",
+  "десять",
+  "одиннадцать",
+  "двенадцать",
+];
 
+const CATEGORIES: Record<Category, string> = {
+  strategy: "стратегию",
+  family: "семейную игру",
+  party: "игру для компании",
+  coop: "кооператив",
+  duel: "игру на двоих",
+};
+
+/** Фильтры читаются как фраза: «Нас четверо, поиграем в стратегию» */
 export function CatalogFilters({ current }: { current: Filters }) {
   const { values, pending, set, apply, formProps } = useQueryForm(current);
   return (
     <form {...formProps} role="search" className={styles.form} aria-busy={pending}>
-      <div className="field">
-        <label htmlFor="q">Название игры</label>
+      <p className={styles.phrase}>
+        <span>
+          Нас{" "}
+          <select
+            name="players"
+            aria-label="Сколько вас"
+            value={values.players}
+            onChange={(event) => apply({ players: event.target.value })}
+          >
+            <option value="">сколько угодно</option>
+            {PLAYERS.map((word, index) => (
+              <option key={word} value={index + 1}>
+                {word}
+              </option>
+            ))}
+          </select>
+          ,
+        </span>{" "}
+        <span>
+          поиграем в{" "}
+          <select
+            name="category"
+            aria-label="Категория игры"
+            className={values.category ? styles[values.category] : undefined}
+            value={values.category}
+            onChange={(event) => apply({ category: event.target.value })}
+          >
+            <option value="">любую игру</option>
+            {Object.entries(CATEGORIES).map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </span>
+      </p>
+      <div className={styles.row}>
         <input
-          id="q"
           name="q"
           type="search"
+          aria-label="Название игры"
+          placeholder="Или найдите по названию"
           maxLength={100}
           value={values.q}
           onChange={(event) => set({ q: event.target.value })}
         />
+        <button className="btn">Найти</button>
+        <label className="choice">
+          <input
+            type="checkbox"
+            name="available"
+            value="1"
+            checked={values.available === "1"}
+            onChange={(event) => apply({ available: event.target.checked ? "1" : "" })}
+          />
+          только те, что на полке
+        </label>
       </div>
-      <button className="btn">Найти</button>
-      <div className="field">
-        <label htmlFor="players">Сколько вас</label>
-        <select
-          id="players"
-          name="players"
-          value={values.players}
-          onChange={(event) => apply({ players: event.target.value })}
-        >
-          <option value="">Не важно</option>
-          {Array.from({ length: 12 }, (_, i) => (
-            <option key={i} value={i + 1}>
-              {i + 1}
-            </option>
-          ))}
-        </select>
-      </div>
-      <label className="choice">
-        <input
-          type="checkbox"
-          name="available"
-          value="1"
-          checked={values.available === "1"}
-          onChange={(event) => apply({ available: event.target.checked ? "1" : "" })}
-        />
-        Есть на полке
-      </label>
-      <fieldset className={styles.categories}>
-        <legend className="legend">Категория</legend>
-        <div>
-          {categories.map(([value, label]) => (
-            <label key={value} className={`${styles.category} ${value ? styles[value] : ""}`}>
-              <input
-                className="sr-only"
-                type="radio"
-                name="category"
-                value={value}
-                checked={values.category === value}
-                onChange={() => apply({ category: value })}
-              />
-              {label}
-            </label>
-          ))}
-        </div>
-      </fieldset>
     </form>
   );
 }
