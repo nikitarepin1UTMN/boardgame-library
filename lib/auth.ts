@@ -1,19 +1,40 @@
 import "server-only";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+import { createSession, samePassword, SESSION_SECONDS, verifySession } from "./session";
+
+const COOKIE = "club_session";
+
+async function startSession(): Promise<void> {
+  const token = createSession();
+  (await cookies()).set(COOKIE, token, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+    maxAge: SESSION_SECONDS,
+  });
+}
 
 export async function login(password: string): Promise<boolean> {
-  throw new Error(`Не реализовано: login (${password.length})`);
+  const expected = process.env.STAFF_PASSWORD;
+  if (!expected) throw new Error("Не задана переменная STAFF_PASSWORD");
+  if (typeof password !== "string" || !samePassword(password, expected)) return false;
+  await startSession();
+  return true;
 }
 
 export async function logout(): Promise<void> {
-  throw new Error("Не реализовано: logout");
+  (await cookies()).delete(COOKIE);
 }
 
 export async function isStaff(): Promise<boolean> {
-  throw new Error("Не реализовано: isStaff");
+  const token = (await cookies()).get(COOKIE)?.value;
+  return token !== undefined && verifySession(token);
 }
 
 export async function requireStaff(): Promise<void> {
-  throw new Error("Не реализовано: requireStaff");
+  if (!(await isStaff())) redirect("/login");
 }
 
 export function isDemo(): boolean {
@@ -21,5 +42,7 @@ export function isDemo(): boolean {
 }
 
 export async function loginDemo(): Promise<boolean> {
-  throw new Error("Не реализовано: loginDemo");
+  if (!isDemo()) return false;
+  await startSession();
+  return true;
 }
