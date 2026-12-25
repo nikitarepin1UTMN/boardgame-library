@@ -727,7 +727,8 @@ a:has([data-pending]) {
   vertical-align: middle;
 }
 
-.loans td:last-child {
+/* Срок и кнопки */
+.loans td:nth-last-child(-n + 2) {
   max-width: none;
 }
 
