@@ -11,9 +11,9 @@ export default async function LoginPage() {
   return (
     <div className="plain">
       <h1>Вход для дежурного</h1>
-      <p>Каталог открыт всем, вход нужен только тем, кто выдаёт и принимает игры.</p>
-      <LoginForm />
+      <p>Каталог открыт всем. Входить нужно, только если вы выдаёте и принимаете игры.</p>
       {isDemo() && <DemoForm />}
+      <LoginForm demo={isDemo()} />
     </div>
   );
 }

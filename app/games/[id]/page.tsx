@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { CopyStateLabel } from "@/components/copy-state";
-import { age, formatDate, minutes, players } from "@/components/format";
+import { age, formatDate } from "@/components/format";
 import { toId } from "@/components/params";
 import { Box } from "@/components/shelf";
 import shelf from "@/components/shelf.module.css";
@@ -54,23 +54,15 @@ export default async function GamePage(props: Props) {
               <dd>{CATEGORY_LABELS[game.category]}</dd>
             </div>
             <div>
-              <dt>Игроки</dt>
-              <dd>{players(game)}</dd>
-            </div>
-            <div>
-              <dt>Партия</dt>
-              <dd>{minutes(game.minutes)}</dd>
-            </div>
-            <div>
               <dt>Возраст</dt>
               <dd>{age(game.ageMin)}</dd>
             </div>
           </dl>
         </section>
         <section>
-          <h2>Экземпляры</h2>
+          <h2>Наши коробки</h2>
           {copies.length === 0 ? (
-            <p>В клубе сейчас нет ни одного экземпляра этой игры.</p>
+            <p>Этой игры в клубе сейчас нет.</p>
           ) : (
             <ul className="lines">
               {copies.map((copy) => (
